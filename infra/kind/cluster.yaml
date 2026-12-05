@@ -1,0 +1,10 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: eligibility
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # NodePort 30080 (the web Service) -> http://localhost:8081 on your Mac
+      - containerPort: 30080
+        hostPort: 8081
+        protocol: TCP
