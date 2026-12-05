@@ -12,12 +12,15 @@ jobs:
       run:
         working-directory: eligibility-service
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
+      # The wrapper downloads Maven first; retry so a network blip doesn't fail the build
+      - name: Download Maven via wrapper (with retry)
+        run: for i in 1 2 3; do ./mvnw -B -q --version && exit 0; echo "retry $i"; sleep 10; done; exit 1
       # Unit + integration tests; Testcontainers uses the runner's Docker
       - run: ./mvnw -B verify
 
@@ -27,8 +30,8 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
