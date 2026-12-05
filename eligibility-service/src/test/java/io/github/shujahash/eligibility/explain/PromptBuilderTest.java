@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class PromptBuilderTest {
 
     private final DeterminationResponse pending = new DeterminationResponse(
-            UUID.randomUUID(), Outcome.PENDING_VERIFICATION,
+            UUID.randomUUID(), "CASE-2026-001001", Outcome.PENDING_VERIFICATION,
             "Compliance not yet shown; 30-day notice issued", Instant.now());
 
     private final NoticeResponse notice = new NoticeResponse(UUID.randomUUID(), pending.id(),

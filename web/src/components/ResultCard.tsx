@@ -44,7 +44,7 @@ export function ResultCard({ result }: { result: Determination }) {
       <OutcomeBadge outcome={result.outcome} />
       <p className="reason">{result.reason}</p>
       <p className="meta">
-        Case <code>{result.id.slice(0, 8)}</code> · {new Date(result.createdAt).toLocaleString()}
+        Case <code>{result.caseNumber}</code> · {new Date(result.createdAt).toLocaleString()}
       </p>
 
       {isPending && (

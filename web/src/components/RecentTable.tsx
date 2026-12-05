@@ -21,7 +21,7 @@ export function RecentTable({ rows }: { rows: Determination[] }) {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.id}>
-                  <td><code>{row.id.slice(0, 8)}</code></td>
+                  <td className="case"><code>{row.caseNumber}</code></td>
                   <td><OutcomeBadge outcome={row.outcome} /></td>
                   <td>{row.reason}</td>
                   <td className="when">{new Date(row.createdAt).toLocaleTimeString()}</td>

@@ -22,6 +22,9 @@ public class DeterminationEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Column(name = "case_number", nullable = false, unique = true, length = 20)
+    private String caseNumber;
+
     @Column(name = "applicant_age", nullable = false)
     private int applicantAge;
 
@@ -39,7 +42,8 @@ public class DeterminationEntity {
         // for JPA
     }
 
-    public DeterminationEntity(int applicantAge, Outcome outcome, String reason) {
+    public DeterminationEntity(String caseNumber, int applicantAge, Outcome outcome, String reason) {
+        this.caseNumber = caseNumber;
         this.applicantAge = applicantAge;
         this.outcome = outcome;
         this.reason = reason;
@@ -51,6 +55,7 @@ public class DeterminationEntity {
     }
 
     public UUID getId() { return id; }
+    public String getCaseNumber() { return caseNumber; }
     public int getApplicantAge() { return applicantAge; }
     public Outcome getOutcome() { return outcome; }
     public String getReason() { return reason; }

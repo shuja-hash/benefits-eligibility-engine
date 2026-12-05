@@ -79,3 +79,5 @@ td.when { color: var(--muted); white-space: nowrap; }
 .explain-text { margin: 0 0 8px; line-height: 1.5; font-size: 1rem; }
 button.secondary { width: auto; margin-top: 0; padding: 9px 16px; background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
 button.secondary .spinner { border-color: var(--accent); border-right-color: transparent; }
+
+td.case { white-space: nowrap; }

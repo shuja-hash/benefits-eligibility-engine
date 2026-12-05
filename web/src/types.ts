@@ -42,6 +42,7 @@ export interface DeterminationRequest {
 
 export interface Determination {
   id: string
+  caseNumber: string
   outcome: Outcome
   reason: string
   createdAt: string
