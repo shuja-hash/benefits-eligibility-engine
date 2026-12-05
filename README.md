@@ -64,7 +64,7 @@ The first prompt let the model paraphrase freely, and it turned "80 hours **per 
 - **Messaging:** Apache Kafka 3.9 (KRaft), Spring for Apache Kafka
 - **AI:** Ollama with llama3.2:3b, running locally (no API keys, and no data leaves the machine)
 - **Frontend:** React 19, TypeScript, Vite
-- **Testing:** JUnit 5, AssertJ, MockMvc, Testcontainers, Awaitility (**35 tests**)
+- **Testing:** JUnit 5, AssertJ, MockMvc, Testcontainers, Awaitility (**39 tests**)
 - **Infrastructure:** Docker (multi-stage builds), Kubernetes on kind, nginx, GitHub Actions CI
 
 ## Run it
@@ -110,7 +110,7 @@ cd eligibility-service
 
 | Method | Path | Description |
 |---|---|---|
-| `POST` | `/api/determinations` | Evaluate an applicant. Returns `201` with a `Location` header. |
+| `POST` | `/api/determinations` | Evaluate an applicant. Returns `201`, a `Location` header and a readable case number (`CASE-2026-001001`). |
 | `GET` | `/api/determinations?limit=20` | Recent determinations, newest first (limit clamped to 1–100) |
 | `GET` | `/api/determinations/{id}` | One determination |
 | `GET` | `/api/determinations/{id}/notice` | The verification notice, created asynchronously through Kafka |
