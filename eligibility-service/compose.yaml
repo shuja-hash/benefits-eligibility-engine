@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=eligibility'
+      - 'POSTGRES_USER=eligibility'
+      - 'POSTGRES_PASSWORD=localdev'
+    ports:
+      - '5432'
