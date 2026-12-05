@@ -15,6 +15,9 @@ final class OutputGuard {
     private static final Pattern DOLLARS = Pattern.compile("\\$\\s?([0-9][0-9,]*(?:\\.[0-9]{2})?)");
     private static final Pattern YEAR = Pattern.compile("\\b(20[0-9]{2})\\b");
     private static final Set<String> ALLOWED_AMOUNTS = Set.of("580", "580.00");
+    /** Phrases the model has produced before that misstate the rules. */
+    private static final Set<String> BANNED_PHRASES = Set.of(
+            "next 30 days", "be processed", "being processed");
 
     private OutputGuard() {
     }
@@ -32,6 +35,7 @@ final class OutputGuard {
                 return false;
             }
         }
-        return !text.toLowerCase().contains("next 30 days");
+        String lower = text.toLowerCase();
+        return BANNED_PHRASES.stream().noneMatch(lower::contains);
     }
 }

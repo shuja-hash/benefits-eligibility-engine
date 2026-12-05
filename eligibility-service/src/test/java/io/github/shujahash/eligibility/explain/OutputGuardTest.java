@@ -38,4 +38,10 @@ class OutputGuardTest {
     void rejectsThirtyDayMisstatement() {
         assertThat(OutputGuard.isFaithful("You need 80 hours for the next 30 days.", notice)).isFalse();
     }
+
+    @Test
+    void rejectsApplicationProcessingMisstatement() {
+        assertThat(OutputGuard.isFaithful(
+                "You're waiting for your Medicaid application to be processed.", notice)).isFalse();
+    }
 }

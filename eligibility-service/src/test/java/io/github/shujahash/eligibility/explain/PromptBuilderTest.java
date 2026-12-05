@@ -25,7 +25,7 @@ class PromptBuilderTest {
         String prompt = PromptBuilder.userPrompt(pending, notice);
 
         assertThat(prompt)
-                .contains("PENDING_VERIFICATION")
+                .contains("PENDING_VERIFICATION (meaning: we have not yet confirmed")
                 .contains("Compliance not yet shown")
                 .contains("Next step: Send proof that you met the requirement for the month being checked, by 2027-01-04.")
                 .contains("$580");
@@ -36,7 +36,8 @@ class PromptBuilderTest {
         assertThat(PromptBuilder.SYSTEM_PROMPT)
                 .contains("Do not change")
                 .contains("Use only the facts given")
-                .contains("next 30 days");
+                .contains("next 30 days")
+                .contains("not an application");
     }
 
     @Test
