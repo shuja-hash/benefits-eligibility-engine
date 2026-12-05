@@ -1,4 +1,4 @@
-import type { Determination, DeterminationRequest, Notice } from './types'
+import type { Determination, DeterminationRequest, Explanation, Notice } from './types'
 
 async function readJson<T>(res: Response): Promise<T> {
   if (!res.ok) {
@@ -33,4 +33,9 @@ export async function getNotice(determinationId: string): Promise<Notice | null>
   const res = await fetch(`/api/determinations/${determinationId}/notice`)
   if (res.status === 404) return null
   return readJson<Notice>(res)
+}
+
+export async function getExplanation(determinationId: string): Promise<Explanation> {
+  const res = await fetch(`/api/determinations/${determinationId}/explanation`)
+  return readJson<Explanation>(res)
 }

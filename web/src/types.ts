@@ -61,3 +61,9 @@ export const OUTCOME_LABELS: Record<Outcome, string> = {
   PENDING_VERIFICATION: 'Pending verification',
   NON_COMPLIANT: 'Non-compliant',
 }
+
+export interface Explanation {
+  explanation: string
+  source: 'AI' | 'TEMPLATE'
+  model: string | null
+}
